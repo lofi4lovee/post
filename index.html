@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindi Quote Post Generator - Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #efece5;
+            padding: 32px;
+        }
+
+        .app {
+            max-width: 1350px;
+            margin: 0 auto;
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .panel {
+            flex: 1 1 380px;
+            max-width: 440px;
+            background: #fff;
+            border: 1px solid #ddd8cc;
+            border-radius: 14px;
+            padding: 24px;
+            height: 90vh;
+            overflow-y: auto;
+        }
+
+        .panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .panel::-webkit-scrollbar-thumb {
+            background: #ddd8cc;
+            border-radius: 4px;
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #241c1a;
+        }
+
+        .panel .sub {
+            font-size: 13px;
+            color: #8a8578;
+            margin-bottom: 18px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #5a3a2c;
+            margin-bottom: 6px;
+        }
+
+        .field textarea,
+        .field input[type="text"],
+        .field select,
+        .field .rich-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd8cc;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            background: #fff;
+        }
+
+        .field textarea,
+        .field .rich-input {
+            min-height: 70px;
+        }
+
+        .field .rich-input {
+            outline: none;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .field .rich-input:focus {
+            border-color: #7a3b2e;
+        }
+
+        .smallbtn {
+            padding: 9px 14px;
+            border: 1.5px solid #ddd8cc;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #5a3a2c;
+        }
+
+        .smallbtn:hover {
+            background: #fdfaf6;
+        }
+
+        .inline-style {
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .rich-input .inline-style {
+            background-color: #fceceb !important;
+            color: #d9381e !important;
+            border-radius: 4px !important;
+            padding: 0 4px !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+        }
+
+        .rowbtns {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .rowbtns button {
+            flex: 1;
+            padding: 10px;
+            border: 1.5px solid #ddd8cc;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #5a3a2c;
+        }
+
+        .rowbtns button.active {
+            border-color: #7a3b2e;
+            background: #7a3b2e;
+            color: #fff;
+        }
+
+        .style-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: #fdfaf6;
+            padding: 12px;
+            border: 1px solid #eee2d8;
+            border-radius: 8px;
+        }
+
+        .style-controls>div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .style-controls label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #5a3a2c;
+            margin-bottom: 6px;
+        }
+
+        .style-controls input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .style-controls input[type="color"] {
+            width: 100%;
+            height: 32px;
+            border: 1px solid #ddd8cc;
+            border-radius: 6px;
+            padding: 2px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .fontbtn {
+            width: 100%;
+            padding: 11px;
+            border: 1.5px solid #7a3b2e;
+            border-radius: 8px;
+            background: #fdf3ee;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #7a3b2e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-top: 1px solid #efece5;
+            margin-top: 4px;
+        }
+
+        .toggle-row label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #5a3a2c;
+            margin: 0;
+        }
+
+        .switch {
+            position: relative;
+            width: 42px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ddd8cc;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .2s;
+        }
+
+        input:checked+.slider {
+            background: #7a3b2e;
+        }
+
+        input:checked+.slider::before {
+            transform: translateX(18px);
+        }
+
+        .downloadbtn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #7a3b2e;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(122, 59, 46, 0.3);
+        }
+
+        .downloadbtn:hover {
+            background: #652f24;
+        }
+
+       
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #241c1a;
+            margin: 24px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #efece5;
+        }
+
+        .bgtabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .bgtabs button {
+            flex: 1;
+            padding: 8px 6px;
+            border: 1.5px solid #ddd8cc;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #5a3a2c;
+        }
+
+        .bgtabs button.active {
+            border-color: #7a3b2e;
+            background: #7a3b2e;
+            color: #fff;
+        }
+
+        .bgpane {
+            display: none;
+        }
+
+        .bgpane.active {
+            display: block;
+        }
+
+        .preview-wrap {
+            flex: 2 1 500px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .scale-outer {
+            border: 1px solid #ddd8cc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        #post {
+            background: linear-gradient(165deg, #f6cfd8 0%, #f7dcc4 55%, #f9e6cd 100%);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #post.sq {
+            width: 1080px;
+            height: 1080px;
+        }
+
+        #post.tall {
+            width: 1080px;
+            height: 1920px;
+        }
+
+        #post::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+            background-size: 3px 3px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .drag-el {
+            position: absolute;
+            cursor: move;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .drag-el:hover {
+            outline: 2px dashed rgba(122, 59, 46, 0.4);
+            outline-offset: 6px;
+        }
+
+        .quote {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 56px;
+            line-height: 1.35;
+            color: #241c1a;
+            white-space: pre-wrap;
+            max-width: 940px;
+            transition: padding 0.2s, background-color 0.2s;
+        }
+
+        .attribution {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-style: italic;
+            font-size: 30px;
+            color: #5a3a2c;
+            white-space: pre-line;
+            transition: padding 0.2s, background-color 0.2s;
+        }
+
+        .photo-wrap {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .quote-drag-el,
+        #nameEl {
+            z-index: 2;
+        }
+
+        .photo-placeholder {
+            width: 920px;
+            height: 1000px;
+            background: linear-gradient(180deg, #d8b8a8 0%, #c79c88 100%);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        #post.sq .photo-placeholder {
+            width: 940px;
+            height: 640px;
+        }
+
+        .photo-placeholder svg {
+            width: 280px;
+            height: 280px;
+            opacity: 0.5;
+        }
+
+        .photo-placeholder.has-img svg,
+        .photo-placeholder.has-img .photo-label {
+            display: none;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 22px;
+            color: rgba(80, 50, 40, 0.65);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 15, 12, 0.65);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-head {
+            padding: 20px 24px;
+            border-bottom: 1px solid #eee2d8;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-head-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-head h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #241c1a;
+        }
+
+        .modal-close {
+            border: none;
+            background: #fdf3ee;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            color: #7a3b2e;
+        }
+
+        .custom-font-box {
+            display: flex;
+            gap: 8px;
+            background: #fdfaf6;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #eee2d8;
+        }
+
+        .custom-font-box input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd8cc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .custom-font-box button {
+            padding: 8px 16px;
+            background: #241c1a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modal-controls {
+            padding: 12px 24px;
+            display: flex;
+            gap: 16px;
+            border-bottom: 1px solid #eee2d8;
+            background: #fdfaf6;
+        }
+
+        .modal-controls select {
+            padding: 8px;
+            border: 1px solid #ddd8cc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .modal-list {
+            overflow-y: auto;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .font-card {
+            width: 100%;
+            text-align: left;
+            border: 1px solid #eee2d8;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: #fffefb;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s;
+        }
+
+        .font-card:hover {
+            border-color: #7a3b2e;
+            background: #fdf3ee;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(122, 59, 46, 0.08);
+        }
+
+        .font-card .fname {
+            font-size: 11px;
+            color: #8a8578;
+            margin-bottom: 6px;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .font-card .fpreview {
+            font-size: 24px;
+            color: #241c1a;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 900px) {
+            body { padding: 12px; }
+            .app { flex-direction: column; gap: 16px; }
+            .panel {
+                flex: none;
+                max-width: 100%;
+                order: 2;
+                height: auto;
+                max-height: none;
+                padding: 16px;
+            }
+            .preview-wrap {
+                order: 1;
+                width: 100%;
+                min-height: 55vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="panel">
+            <h2>प्रो पोस्ट मेकर</h2>
+            <div class="sub">High-Quality (HD) डाउनलोड और अनलिमिटेड फॉन्ट्स के साथ</div>
+
+            <!-- QUOTE SETTINGS -->
+            <div class="section-title">Quote (मुख्य टेक्स्ट) सेटिंग्स</div>
+            <div class="field">
+                <div id="quoteLinesContainer">
+                    <div class="quote-line-wrapper"
+                        style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                        <div contenteditable="true" class="rich-input quote-line-input">"ज़िन्दगी वही जीती है, जो हार के
+                            बाद भी मुस्कुराना सीख ले</div>
+                        <button class="remove-line-btn"
+                            style="background:none; border:none; color:#d9381e; font-weight:bold; cursor:pointer; font-size:16px;">&times;</button>
+                    </div>
+                    <div class="quote-line-wrapper"
+                        style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                        <div contenteditable="true" class="rich-input quote-line-input">क्योंकि टूटे हुए ही सबसे मज़बूत
+                            बनते हैं"</div>
+                        <button class="remove-line-btn"
+                            style="background:none; border:none; color:#d9381e; font-weight:bold; cursor:pointer; font-size:16px;">&times;</button>
+                    </div>
+                </div>
+                <button class="smallbtn" id="addLineBtn" style="width:100%; margin-top:4px; margin-bottom:8px;">+ नई
+                    लाइन जोड़ें</button>
+                <button class="smallbtn" id="styleSelectionBtn" style="width:100%; margin-top:8px;">🖌️ चुने हुए शब्द को
+                    स्टाइल करें</button>
+
+                <div id="inlineStyleControls"
+                    style="display:none; margin-top:12px; padding:12px; border:1px solid #ddd8cc; border-radius:8px; background:#faf9f6; flex-direction:column; gap:12px;">
+                    <div
+                        style="font-size:12px; font-weight:600; color:#5a3a2c; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center;">
+                        <span>चुने हुए शब्द की सेटिंग</span>
+                        <button id="inlineCloseBtn"
+                            style="background:none; border:none; font-size:16px; cursor:pointer; color:#8a8578;">&times;</button>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1;">
+                            <label
+                                style="font-size:11px; font-weight:600; color:#5a3a2c; display:block; margin-bottom:4px;">रंग</label>
+                            <input type="color" id="inlineColor" value="#000000"
+                                style="width:100%; height:32px; border:1px solid #ddd8cc; border-radius:4px; cursor:pointer;">
+                        </div>
+                        <div style="flex:1;">
+                            <label
+                                style="font-size:11px; font-weight:600; color:#5a3a2c; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <span>बैकग्राउंड</span>
+                                <input type="checkbox" id="inlineBgEnable"
+                                    style="margin:0; width:auto; height:auto; cursor:pointer;" checked>
+                            </label>
+                            <input type="color" id="inlineBgColor" value="#ffffff"
+                                style="width:100%; height:32px; border:1px solid #ddd8cc; border-radius:4px; cursor:pointer;">
+                        </div>
+                    </div>
+                    <div>
+                        <label
+                            style="font-size:11px; font-weight:600; color:#5a3a2c; display:block; margin-bottom:4px;">साइज</label>
+                        <input type="range" id="inlineSize" min="20" max="200" value="56" style="width:100%;">
+                    </div>
+                    <button class="fontbtn" id="inlineFontBtn"
+                        style="margin-bottom:0; padding:8px 12px; font-size:12px;">
+                        <span id="inlineFontLabel">फॉन्ट बदलें</span> <span>&rsaquo;</span>
+                    </button>
+                    <button id="inlineRemoveBtn"
+                        style="padding:8px; color:#d9381e; border:1px solid #f6cfd8; background:#fffcfc; border-radius:6px; cursor:pointer; font-weight:600; font-size:12px; width:100%;">स्टाइल
+                        हटाएं (Remove Style)</button>
+                </div>
+            </div>
+            <button class="fontbtn" id="quoteFontBtn">
+                <span id="quoteFontLabel">Baloo 2 — फॉन्ट बदलें</span>
+                <span>&rsaquo;</span>
+            </button>
+            <div class="style-controls">
+                <div>
+                    <label>साइज (Size)</label>
+                    <input type="range" id="quoteSize" min="20" max="150" value="56">
+                </div>
+                <div>
+                    <label>रंग (Color)</label>
+                    <input type="color" id="quoteColor" value="#241c1a">
+                </div>
+                <div>
+                    <label>बैकग्राउंड रंग (Bg Color)</label>
+                    <input type="color" id="quoteBgColor" value="#ffffff">
+                </div>
+                <div>
+                    <label>बैकग्राउंड Opacity</label>
+                    <input type="range" id="quoteBgOpacity" min="0" max="1" step="0.05" value="0">
+                </div>
+            </div>
+
+            <!-- NAME SETTINGS -->
+            <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;">
+                <span>Name (नाम) सेटिंग्स</span>
+                <div class="toggle-row" style="padding:0; margin:0; border:none;">
+                    <label style="margin-right:8px; font-weight:normal; font-size:11px;">दिखाएं?</label>
+                    <label class="switch"><input type="checkbox" id="nameToggle"><span
+                            class="slider"></span></label>
+                </div>
+            </div>
+            <div class="field">
+                <input type="text" id="nameInput" value="- Lekh Diaries">
+            </div>
+            <button class="fontbtn" id="nameFontBtn">
+                <span id="nameFontLabel">Tiro Devanagari Hindi — फॉन्ट बदलें</span>
+                <span>&rsaquo;</span>
+            </button>
+            <div class="style-controls">
+                <div>
+                    <label>साइज (Size)</label>
+                    <input type="range" id="nameSize" min="15" max="100" value="30">
+                </div>
+                <div>
+                    <label>रंग (Color)</label>
+                    <input type="color" id="nameColor" value="#5a3a2c">
+                </div>
+                <div>
+                    <label>बैकग्राउंड रंग (Bg Color)</label>
+                    <input type="color" id="nameBgColor" value="#ffffff">
+                </div>
+                <div>
+                    <label>बैकग्राउंड Opacity</label>
+                    <input type="range" id="nameBgOpacity" min="0" max="1" step="0.05" value="0">
+                </div>
+            </div>
+
+            <!-- POST BACKGROUND & SIZE -->
+            <div class="section-title">पोस्ट बैकग्राउंड</div>
+            <div class="bgtabs">
+                <button class="bgtab active" data-pane="paneColor">Color</button>
+                <button class="bgtab" data-pane="paneUrl">URL</button>
+                <button class="bgtab" data-pane="paneUpload">Upload</button>
+            </div>
+            <div class="bgpane active" id="paneColor">
+                <div class="field" style="display:flex; gap:10px; align-items:center;">
+                    <input type="color" id="bgColor" value="#f6cfd8" style="width:50px; height:40px; padding:2px;">
+                    <span style="font-size:12px; color:#5a3a2c;">Solid Color चुनें</span>
+                </div>
+            </div>
+            <div class="bgpane" id="paneUrl">
+                <div class="field">
+                    <input type="text" id="bgUrlInput" placeholder="Background image URL">
+                </div>
+            </div>
+            <div class="bgpane" id="paneUpload">
+                <div class="field">
+                    <input type="file" id="bgFileInput" accept="image/*">
+                </div>
+            </div>
+
+            <div class="section-title">फोटो (नीचे की इमेज)</div>
+            <div class="toggle-row" style="margin-bottom:10px;">
+                <label>फोटो दिखाएं?</label>
+                <label class="switch"><input type="checkbox" id="photoToggle"><span
+                        class="slider"></span></label>
+            </div>
+            <div class="style-controls" style="margin-bottom:12px;">
+                <div>
+                    <label>चौड़ाई (Width)</label>
+                    <input type="range" id="photoWidth" min="200" max="1080" value="940">
+                </div>
+                <div>
+                    <label>ऊंचाई (Height)</label>
+                    <input type="range" id="photoHeight" min="200" max="1920" value="640">
+                </div>
+                <div>
+                    <label>इमेज फिट (Fit)</label>
+                    <select id="photoFit" style="padding:6px; font-size:12px;">
+                        <option value="cover">पूरा भरें (Cover)</option>
+                        <option value="contain">काटें नहीं (Contain)</option>
+                        <option value="100% 100%">स्ट्रेच (Stretch)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <input type="text" id="urlInput" placeholder="Image URL paste karein">
+            </div>
+            <div class="field">
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+
+            <div class="section-title">Post Size</div>
+            <div class="rowbtns">
+                <button id="btnSq" class="active">Square (1080x1080)</button>
+                <button id="btnTall">Story (1080x1920)</button>
+            </div>
+
+            <button class="downloadbtn" id="downloadBtn">HD Download PNG</button>
+        </div>
+
+        <div class="preview-wrap">
+            <div class="scale-outer" id="scaleOuter">
+                <div id="post" class="sq">
+                    <div class="photo-wrap drag-el" id="photoWrap" style="left:70px; top:350px; display:none;">
+                        <div class="photo-placeholder" id="photoBox">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#8a5c47" stroke-width="1.2">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                            </svg>
+                            <div class="photo-label">यहां फोटो URL डालें या upload करें</div>
+                        </div>
+                    </div>
+                    <div class="drag-el" id="nameEl" style="left:600px; top:340px; display:none;">
+                        <div class="attribution" id="nameOut"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FONT MODAL -->
+    <div class="modal-overlay" id="fontModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div class="modal-head-top">
+                    <h3 id="fontModalTitle">फॉन्ट चुनें</h3>
+                    <button class="modal-close" id="modalCloseBtn">&times;</button>
+                </div>
+                <div class="custom-font-box">
+                    <input type="text" id="fontSearchInput" placeholder="Search fonts (e.g. Roboto, Oswald)..."
+                        autocomplete="off">
+                </div>
+                <div style="font-size:11px; color:#8a8578;">(अपनी पसंद का फॉन्ट खोजें या नीचे स्क्रॉल करें)</div>
+            </div>
+            <div class="modal-controls">
+                <select id="langSelect">
+                    <option value="hindi">हिन्दी फॉन्ट्स</option>
+                    <option value="english">English Fonts</option>
+                </select>
+            </div>
+            <div class="modal-list" id="fontList"></div>
+        </div>
+    </div>
+
+
+
+    <script>
+        const post = document.getElementById('post');
+        const scaleOuter = document.getElementById('scaleOuter');
+
+        // Text Inputs
+        // Text Inputs
+        const nameInput = document.getElementById('nameInput');
+        const nameOut = document.getElementById('nameOut');
+
+        // Photo Settings
+        const urlInput = document.getElementById('urlInput');
+        const fileInput = document.getElementById('fileInput');
+        const photoBox = document.getElementById('photoBox');
+        const photoWrap = document.getElementById('photoWrap');
+        const photoToggle = document.getElementById('photoToggle');
+
+        // Background Settings
+        const bgColor = document.getElementById('bgColor');
+        const bgUrlInput = document.getElementById('bgUrlInput');
+        const bgFileInput = document.getElementById('bgFileInput');
+
+        // Buttons & Sizes
+        const btnSq = document.getElementById('btnSq');
+        const btnTall = document.getElementById('btnTall');
+
+        // Font Modal Elements
+        const langSelect = document.getElementById('langSelect');
+        const fontModal = document.getElementById('fontModal');
+        const fontList = document.getElementById('fontList');
+        const fontSearchInput = document.getElementById('fontSearchInput');
+        const fontModalTitle = document.getElementById('fontModalTitle');
+
+        // Style Settings - Quote
+        const quoteFontBtn = document.getElementById('quoteFontBtn');
+        // Huge list of Google Fonts for unlimited feel
+        const FONTS = {
+            hindi: [
+                'Baloo 2', 'Noto Sans Devanagari', 'Noto Serif Devanagari', 'Hind', 'Mukta',
+                'Yatra One', 'Kalam', 'Laila', 'Rozha One', 'Eczar', 'Martel', 'Palanquin',
+                'Tiro Devanagari Hindi', 'Khand', 'Karma', 'Vesper Libre', 'Sarala', 'Biryani',
+                'Amita', 'Halant', 'Rasa', 'Anek Devanagari', 'Gotu', 'Modak', 'Sahitya',
+                'Sura', 'Tillana', 'Sumana', 'Glegoo', 'Mina', 'Kurale', 'Samyak Devanagari',
+                'Arya', 'Asar', 'Cambay', 'Teko', 'Utsaah', 'Vada', 'Inknut Antiqua', 'Rhodium Libre',
+                'Shrikhand', 'Yantramanav', 'Poppins', 'Rajdhani', 'Saira', 'Jaldi', 'Kadwa', 'Dekko',
+                'Palanquin Dark', 'Martel Sans',
+                // added
+                'Baloo Bhai 2', 'Baloo Bhaina 2', 'Baloo Chettan 2', 'Baloo Da 2', 'Baloo Paaji 2',
+                'Baloo Tamma 2', 'Baloo Tammudu 2', 'Baloo Thambi 2', 'Hind Guntur', 'Hind Jalandhar',
+                'Hind Kochi', 'Hind Madurai', 'Hind Mysuru', 'Hind Vadodara', 'Mukta Mahee',
+                'Mukta Malar', 'Mukta Vaani', 'Tiro Devanagari Marathi', 'Tiro Devanagari Sanskrit',
+                'Sarpanch'
+            ],
+            english: [
+                'Roboto', 'Open Sans', 'Montserrat', 'Lato', 'Poppins', 'Inter', 'Roboto Condensed',
+                'Oswald', 'Noto Sans', 'Raleway', 'Playfair Display', 'Rubik', 'Merriweather', 'PT Sans',
+                'Kanit', 'Work Sans', 'Lora', 'Fira Sans', 'Mukta', 'Barlow', 'Quicksand', 'Mulish',
+                'Inconsolata', 'DM Sans', 'Heebo', 'Bebas Neue', 'PT Serif', 'Josefin Sans',
+                'Libre Franklin', 'Karla', 'Cabin', 'Arimo', 'Anton', 'Hind', 'Titillium Web', 'Bitter',
+                'Dosis', 'Dancing Script', 'Oxygen', 'Source Code Pro', 'Prompt', 'Noto Serif',
+                'Varela Round', 'Hind Siliguri', 'Signika Negative', 'Pacifico', 'Expletus Sans', 'Abel',
+                'Crimson Text', 'Yanone Kaffeesatz', 'Asap', 'Archivo', 'Righteous', 'Ubuntu Condensed',
+                'Fjalla One', 'Comfortaa', 'Caveat', 'EB Garamond', 'Zilla Slab', 'Exo 2', 'Tinos',
+                'Manrope', 'Questrial', 'Catamaran', 'Assistant', 'Satisfy', 'Cormorant Garamond',
+                'Alfa Slab One', 'Alegreya', 'Acme', 'Courgette', 'Abhaya Libre', 'Permanent Marker',
+                'Amatic SC', 'Bungee', 'Cookie', 'Cinzel', 'Space Grotesk', 'Sora', 'Outfit', 'Syne',
+                'Urbanist', 'Space Mono', 'Chakra Petch', 'Lexend', 'Fugaz One', 'Lobster',
+                'Fredoka One', 'Russo One', 'Carter One', 'Patua One', 'Sigmar One', 'Bangers',
+                'Creepster', 'Press Start 2P', 'Monoton', 'Vampiro One', 'Orbitron', 'Black Ops One',
+                'Ranchers', 'Luckiest Guy', 'Titan One', 'Fascinate Inline', 'Piedra', 'Eater',
+                'Nosifer', 'Smokum', 'Sancreek', 'Ewert', 'Griffy', 'Frijole', 'Kranky',
+                'Macondo Swash Caps', 'Uncial Antiqua', 'Rye', 'Miltonian', 'Meddon', 'Astloch',
+                'Wallpoet', 'Fascinate', 'Pirata One', 'Englebert', 'Ribeye Marrow', 'Ribeye', 'Aubrey',
+                'Goblin One', 'Kavoon', 'Spirax', 'Erica One', 'Underdog', 'Butcherman',
+                // added
+                'Nunito', 'Nunito Sans', 'IBM Plex Sans', 'IBM Plex Serif', 'IBM Plex Mono', 'Overpass',
+                'Domine', 'Vollkorn', 'Cardo', 'Spectral', 'Frank Ruhl Libre', 'Libre Baskerville',
+                'Petrona', 'Plus Jakarta Sans', 'Figtree', 'Instrument Sans', 'Schibsted Grotesk',
+                'Red Hat Display', 'Red Hat Text', 'Epilogue', 'Be Vietnam Pro', 'Jost', 'Great Vibes',
+                'Sacramento', 'Allura', 'Parisienne', 'Tangerine', 'Handlee', 'Shadows Into Light',
+                'Indie Flower', 'Architects Daughter', 'Gochi Hand', 'Neucha', 'Homemade Apple',
+                'Reenie Beanie', 'Public Sans', 'Bricolage Grotesque'
+            ]
+        };
+
+
+        const loadedFonts = new Set();
+
+        function loadSingleFont(fontName) {
+            if (loadedFonts.has(fontName)) return;
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=' + fontName.replace(/ /g, '+') + ':wght@400;500;600;700&display=swap';
+            document.head.appendChild(link);
+            loadedFonts.add(fontName);
+        }
+
+        // Initial load for visible UI elements to prevent jump
+        loadSingleFont('Baloo 2');
+        loadSingleFont('Tiro Devanagari Hindi');
+        loadSingleFont('Poppins');
+
+        // Hex to RGBA for text backgrounds
+        function hexToRgba(hex, opacity) {
+            let r = parseInt(hex.slice(1, 3), 16),
+                g = parseInt(hex.slice(3, 5), 16),
+                b = parseInt(hex.slice(5, 7), 16);
+            return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+        }
+
+        function applyTextStyles() {
+            // Quote Styles
+            document.querySelectorAll('.quote-out-line').forEach(el => {
+                el.style.fontSize = quoteSize.value + 'px';
+                el.style.color = quoteColor.value;
+                el.style.backgroundColor = hexToRgba(quoteBgColor.value, quoteBgOpacity.value);
+                if (quoteBgOpacity.value > 0) {
+                    el.style.padding = '12px 24px';
+                    el.style.borderRadius = '12px';
+                } else {
+                    el.style.padding = '0';
+                    el.style.borderRadius = '0';
+                }
+            });
+
+            // Name Styles
+            nameOut.style.fontSize = nameSize.value + 'px';
+            nameOut.style.color = nameColor.value;
+            nameOut.style.backgroundColor = hexToRgba(nameBgColor.value, nameBgOpacity.value);
+            if (nameBgOpacity.value > 0) {
+                nameOut.style.padding = '8px 16px';
+                nameOut.style.borderRadius = '8px';
+            } else {
+                nameOut.style.padding = '0';
+                nameOut.style.borderRadius = '0';
+            }
+        }
+
+        function updateText() {
+            document.querySelectorAll('.quote-line-wrapper').forEach(wrapper => {
+                const id = wrapper.dataset.id;
+                const outLine = document.getElementById('drag_' + id)?.querySelector('.quote-out-line');
+                if (outLine) {
+                    outLine.innerHTML = wrapper.querySelector('.quote-line-input').innerHTML;
+                }
+            });
+            nameOut.textContent = nameInput.value || '';
+        }
+
+        // Attach listeners for styles
+        [quoteSize, quoteColor, quoteBgColor, quoteBgOpacity,
+            nameSize, nameColor, nameBgColor, nameBgOpacity].forEach(el => {
+                el.addEventListener('input', applyTextStyles);
+            });
+
+        function bindQuoteLineEvents(el) {
+            el.addEventListener('input', updateText);
+        }
+
+        function addQuoteLine(initialHtml = "") {
+            const id = 'line_' + Date.now() + Math.floor(Math.random() * 100);
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'quote-line-wrapper';
+            wrapper.dataset.id = id;
+            wrapper.style.cssText = "display:flex; align-items:center; gap:8px; margin-bottom:8px;";
+
+            const inputDiv = document.createElement('div');
+            inputDiv.contentEditable = "true";
+            inputDiv.className = 'rich-input quote-line-input';
+            inputDiv.innerHTML = initialHtml;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-line-btn';
+            removeBtn.style.cssText = "background:none; border:none; color:#d9381e; font-weight:bold; cursor:pointer; font-size:16px;";
+            removeBtn.innerHTML = '&times;';
+            removeBtn.onclick = () => {
+                wrapper.remove();
+                const dragEl = document.getElementById('drag_' + id);
+                if (dragEl) dragEl.remove();
+                updateText();
+            };
+
+            wrapper.appendChild(inputDiv);
+            wrapper.appendChild(removeBtn);
+            document.getElementById('quoteLinesContainer').appendChild(wrapper);
+
+            const dragEl = document.createElement('div');
+            dragEl.className = 'drag-el quote-drag-el';
+            dragEl.id = 'drag_' + id;
+            const topOffset = 90 + document.querySelectorAll('.quote-drag-el').length * 80;
+            dragEl.style.cssText = `left:70px; top:${topOffset}px;`;
+
+            const quoteOut = document.createElement('div');
+            quoteOut.className = 'quote quote-out-line';
+
+            dragEl.appendChild(quoteOut);
+            document.getElementById('post').appendChild(dragEl);
+
+            if (typeof makeDraggable === 'function') makeDraggable(dragEl);
+            bindQuoteLineEvents(inputDiv);
+
+            updateText();
+            applyTextStyles();
+
+            const fontLabel = document.getElementById('quoteFontLabel');
+            if (fontLabel) {
+                const fname = fontLabel.textContent.split(' — ')[0];
+                if (fname && fname !== 'फॉन्ट बदलें') {
+                    quoteOut.style.fontFamily = "'" + fname + "'";
+                }
+            }
+            return inputDiv;
+        }
+
+        document.getElementById('addLineBtn').addEventListener('click', () => {
+            const inputDiv = addQuoteLine("");
+            inputDiv.focus();
+        });
+
+        nameInput.addEventListener('input', updateText);
+
+        // Initialize default lines
+        document.getElementById('quoteLinesContainer').innerHTML = ''; // Clear default HTML lines
+        addQuoteLine("ज़िन्दगी वही जीती है, जो हार के बाद भी मुस्कुराना सीख ले");
+
+        applyTextStyles();
+
+        // Image Handling
+        function setImage(url) {
+            photoBox.style.backgroundImage = "url('" + url + "')";
+            photoBox.classList.add('has-img');
+        }
+        urlInput.addEventListener('input', () => { if (urlInput.value.trim()) setImage(urlInput.value.trim()); });
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => setImage(ev.target.result);
+            reader.readAsDataURL(file);
+        });
+
+        photoToggle.addEventListener('change', () => {
+            photoWrap.style.display = photoToggle.checked ? 'flex' : 'none';
+        });
+
+        const photoWidth = document.getElementById('photoWidth');
+        const photoHeight = document.getElementById('photoHeight');
+        const photoFit = document.getElementById('photoFit');
+
+        function applyPhotoStyles() {
+            photoBox.style.width = photoWidth.value + 'px';
+            photoBox.style.height = photoHeight.value + 'px';
+            photoBox.style.borderRadius = '0';
+            photoBox.style.backgroundSize = photoFit.value;
+        }
+
+        [photoWidth, photoHeight, photoFit].forEach(el => {
+            el.addEventListener('input', applyPhotoStyles);
+        });
+
+        // Background Settings
+        document.querySelectorAll('.bgtab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.bgtab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.bgpane').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.pane).classList.add('active');
+            });
+        });
+
+        bgColor.addEventListener('input', () => {
+            post.style.backgroundImage = 'none';
+            post.style.background = bgColor.value;
+        });
+        bgUrlInput.addEventListener('input', () => {
+            const v = bgUrlInput.value.trim();
+            if (!v) return;
+            post.style.background = "url('" + v + "')";
+            post.style.backgroundSize = 'cover';
+            post.style.backgroundPosition = 'center';
+        });
+        bgFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                post.style.background = "url('" + ev.target.result + "')";
+                post.style.backgroundSize = 'cover';
+                post.style.backgroundPosition = 'center';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Scale Canvas
+        function fitScale() {
+            const isMobile = window.innerWidth <= 900;
+            const maxW = isMobile 
+                ? window.innerWidth - 32 
+                : Math.min(window.innerWidth - 480, 520);
+                
+            let scale = maxW / post.offsetWidth;
+            
+            if (isMobile) {
+                const maxH = window.innerHeight * 0.55;
+                const scaleH = maxH / post.offsetHeight;
+                scale = Math.min(scale, scaleH);
+            } else {
+                scale = Math.min(1, scale);
+            }
+            
+            post.dataset.scale = scale;
+            scaleOuter.style.width = (post.offsetWidth * scale) + 'px';
+            scaleOuter.style.height = (post.offsetHeight * scale) + 'px';
+            post.style.transform = 'scale(' + scale + ')';
+            post.style.transformOrigin = 'top left';
+        }
+
+        btnSq.addEventListener('click', () => {
+            post.classList.remove('tall'); post.classList.add('sq');
+            btnSq.classList.add('active'); btnTall.classList.remove('active');
+            photoBox.style.width = '';
+            photoBox.style.height = '';
+            photoBox.style.borderRadius = '';
+            photoBox.style.backgroundSize = '';
+            photoWidth.value = 940;
+            photoHeight.value = 640;
+            photoFit.value = 'cover';
+            fitScale();
+        });
+        btnTall.addEventListener('click', () => {
+            post.classList.remove('sq'); post.classList.add('tall');
+            btnTall.classList.add('active'); btnSq.classList.remove('active');
+            photoBox.style.width = '';
+            photoBox.style.height = '';
+            photoBox.style.borderRadius = '';
+            photoBox.style.backgroundSize = '';
+            photoWidth.value = 920;
+            photoHeight.value = 1000;
+            photoFit.value = 'cover';
+            fitScale();
+        });
+        window.addEventListener('resize', fitScale);
+        fitScale();
+
+        // Draggable
+        function makeDraggable(el) {
+            let dragging = false, startX, startY, startLeft, startTop;
+            el.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                const scale = parseFloat(post.dataset.scale) || 1;
+                startX = e.clientX; startY = e.clientY;
+                startLeft = parseFloat(el.style.left) || 0;
+                startTop = parseFloat(el.style.top) || 0;
+                el.setPointerCapture(e.pointerId);
+                el._scale = scale;
+            });
+            el.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const scale = el._scale || 1;
+                const dx = (e.clientX - startX) / scale;
+                const dy = (e.clientY - startY) / scale;
+                el.style.left = (startLeft + dx) + 'px';
+                el.style.top = (startTop + dy) + 'px';
+            });
+            el.addEventListener('pointerup', () => { dragging = false; });
+            el.addEventListener('pointercancel', () => { dragging = false; });
+        }
+        makeDraggable(document.getElementById('nameEl'));
+        makeDraggable(document.getElementById('photoWrap'));
+
+        // Font Modal Logic (Search and Lazy Load)
+        let searchQuery = '';
+        let displayedFonts = [];
+        let visibleCount = 0;
+        const BATCH_SIZE = 15;
+
+        function renderFontBatch() {
+            const fragment = document.createDocumentFragment();
+            const endIndex = Math.min(visibleCount + BATCH_SIZE, displayedFonts.length);
+
+            for (let i = visibleCount; i < endIndex; i++) {
+                const fname = displayedFonts[i];
+
+                // Lazy load the font
+                loadSingleFont(fname);
+
+                const card = document.createElement('button');
+                card.className = 'font-card';
+                card.innerHTML = `<div class="fname">${fname}</div><div class="fpreview" style="font-family:'${fname}'"></div>`;
+
+                const quoteText = document.getElementById('quoteLinesContainer').textContent.trim();
+                const previewText = currentFontTarget === 'quote'
+                    ? (quoteText.slice(0, 30) || 'आपका quote यहां दिखेगा')
+                    : (nameInput.value || 'नाम यहां दिखेगा');
+                card.querySelector('.fpreview').textContent = previewText;
+
+                card.addEventListener('click', () => {
+                    applyFont(fname);
+                    fontModal.classList.remove('open');
+                });
+                fragment.appendChild(card);
+            }
+
+            fontList.appendChild(fragment);
+            visibleCount = endIndex;
+        }
+
+        // Infinite scroll in the modal list
+        fontList.addEventListener('scroll', () => {
+            if (fontList.scrollTop + fontList.clientHeight >= fontList.scrollHeight - 20) {
+                if (visibleCount < displayedFonts.length) {
+                    renderFontBatch();
+                }
+            }
+        });
+
+        function applyFilterAndRender() {
+            const list = FONTS[langSelect.value];
+            if (searchQuery) {
+                displayedFonts = list.filter(f => f.toLowerCase().includes(searchQuery));
+                // If no exact match in array, prepend what user typed so they can still try to use it
+                if (!displayedFonts.some(f => f.toLowerCase() === searchQuery)) {
+                    const customName = searchQuery.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                    displayedFonts.unshift(customName);
+                }
+            } else {
+                displayedFonts = list;
+            }
+
+            fontList.innerHTML = '';
+            visibleCount = 0;
+            renderFontBatch();
+        }
+
+        fontSearchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase();
+            applyFilterAndRender();
+        });
+
+        langSelect.addEventListener('change', () => {
+            applyFilterAndRender();
+        });
+
+        function applyFont(fname) {
+            if (currentFontTarget === 'quote') {
+                document.querySelectorAll('.quote-out-line').forEach(el => {
+                    el.style.fontFamily = "'" + fname + "'";
+                });
+                quoteFontLabel.textContent = fname + ' — फॉन्ट बदलें';
+            } else if (currentFontTarget === 'name') {
+                nameOut.style.fontFamily = "'" + fname + "'";
+                nameFontLabel.textContent = fname + ' — फॉन्ट बदलें';
+            } else if (currentFontTarget === 'inline') {
+                if (currentInlineSpan) {
+                    currentInlineSpan.style.fontFamily = "'" + fname + "'";
+                    document.getElementById('inlineFontLabel').textContent = fname + ' — फॉन्ट बदलें';
+                    updateText();
+                }
+            }
+        }
+
+        function openFontModal(target) {
+            currentFontTarget = target;
+            if (target === 'quote') fontModalTitle.textContent = 'Quote के लिए फॉन्ट चुनें';
+            else if (target === 'name') fontModalTitle.textContent = 'Name के लिए फॉन्ट चुनें';
+            else fontModalTitle.textContent = 'चुने हुए शब्द के लिए फॉन्ट चुनें';
+            fontSearchInput.value = '';
+            searchQuery = '';
+            applyFilterAndRender();
+            fontModal.classList.add('open');
+        }
+
+        quoteFontBtn.addEventListener('click', () => openFontModal('quote'));
+        nameFontBtn.addEventListener('click', () => openFontModal('name'));
+
+        document.getElementById('modalCloseBtn').addEventListener('click', () => fontModal.classList.remove('open'));
+        fontModal.addEventListener('click', (e) => { if (e.target === fontModal) fontModal.classList.remove('open'); });
+
+
+        // Name Toggle Logic
+        const nameToggle = document.getElementById('nameToggle');
+        nameToggle.addEventListener('change', () => {
+            document.getElementById('nameEl').style.display = nameToggle.checked ? 'block' : 'none';
+        });
+
+        // Inline Styling Logic
+        const styleSelectionBtn = document.getElementById('styleSelectionBtn');
+        const inlineStyleControls = document.getElementById('inlineStyleControls');
+        const inlineColor = document.getElementById('inlineColor');
+        const inlineBgColor = document.getElementById('inlineBgColor');
+        const inlineBgEnable = document.getElementById('inlineBgEnable');
+        const inlineSize = document.getElementById('inlineSize');
+        const inlineFontBtn = document.getElementById('inlineFontBtn');
+        inlineFontBtn.addEventListener('click', () => openFontModal('inline'));
+        let currentInlineSpan = null;
+
+        function rgbToHex(rgb) {
+            if (!rgb || rgb.indexOf('rgb') < 0) return '#000000';
+            const nums = rgb.match(/\d+/g);
+            if (!nums || nums.length < 3) return '#000000';
+            return "#" + (
+                (1 << 24) + (parseInt(nums[0]) << 16) + (parseInt(nums[1]) << 8) + parseInt(nums[2])
+            ).toString(16).slice(1).toUpperCase();
+        }
+
+        styleSelectionBtn.addEventListener('click', () => {
+            const sel = window.getSelection();
+            const isInsideQuoteLine = Array.from(document.querySelectorAll('.quote-line-input')).some(el => el.contains(sel.anchorNode));
+            if (sel.isCollapsed || !isInsideQuoteLine) {
+                alert("पहले Quote बॉक्स में किसी शब्द को सेलेक्ट (Highlight) करें!");
+                return;
+            }
+
+            let node = sel.anchorNode;
+            let existingSpan = null;
+            while (node) {
+                if (node.nodeType === 1 && node.classList.contains('quote-line-input')) {
+                    break;
+                }
+                if (node.nodeName === 'SPAN' && node.classList.contains('inline-style')) {
+                    existingSpan = node;
+                    break;
+                }
+                node = node.parentNode;
+            }
+
+            const range = sel.getRangeAt(0);
+
+            if (existingSpan && range.toString().trim() === existingSpan.textContent.trim()) {
+                currentInlineSpan = existingSpan;
+            } else {
+                const span = document.createElement('span');
+                span.className = 'inline-style';
+                try {
+                    range.surroundContents(span);
+                    currentInlineSpan = span;
+                } catch (e) {
+                    alert("कृपया केवल साधारण टेक्स्ट (बिना क्रॉस किये) को सेलेक्ट करें। अगर दिक्कत हो तो टेक्स्ट को दोबारा टाइप करें।");
+                    return;
+                }
+            }
+
+            const rawColor = currentInlineSpan.style.color;
+            inlineColor.value = rawColor ? rgbToHex(rawColor) : quoteColor.value;
+
+            const rawBg = currentInlineSpan.style.backgroundColor;
+            const hasBg = rawBg && rawBg !== 'rgba(0, 0, 0, 0)' && rawBg !== 'transparent';
+            inlineBgEnable.checked = hasBg;
+            inlineBgColor.value = hasBg ? rgbToHex(rawBg) : '#ffffff';
+
+            inlineSize.value = parseInt(currentInlineSpan.style.fontSize) || quoteSize.value || 56;
+
+            inlineStyleControls.style.display = 'flex';
+            updateText();
+        });
+
+        [inlineColor, inlineBgColor, inlineSize, inlineBgEnable].forEach(el => {
+            el.addEventListener('input', () => {
+                if (currentInlineSpan) {
+                    currentInlineSpan.style.color = inlineColor.value;
+                    currentInlineSpan.style.fontSize = inlineSize.value + 'px';
+
+                    if (inlineBgEnable.checked) {
+                        currentInlineSpan.style.backgroundColor = inlineBgColor.value;
+                        currentInlineSpan.style.padding = '4px 8px';
+                        currentInlineSpan.style.borderRadius = '6px';
+                    } else {
+                        currentInlineSpan.style.backgroundColor = 'transparent';
+                        currentInlineSpan.style.padding = '0';
+                    }
+                    updateText();
+                }
+            });
+        });
+
+        inlineFontBtn.addEventListener('click', () => {
+            openFontModal('inline');
+        });
+
+        document.getElementById('inlineRemoveBtn').addEventListener('click', () => {
+            if (currentInlineSpan) {
+                const parent = currentInlineSpan.parentNode;
+                while (currentInlineSpan.firstChild) {
+                    parent.insertBefore(currentInlineSpan.firstChild, currentInlineSpan);
+                }
+                parent.removeChild(currentInlineSpan);
+                currentInlineSpan = null;
+                updateText();
+            }
+            inlineStyleControls.style.display = 'none';
+        });
+
+        document.getElementById('inlineCloseBtn').addEventListener('click', () => {
+            inlineStyleControls.style.display = 'none';
+        });
+
+        // HD Download Image (Scale 3 for 3x resolution)
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const btn = document.getElementById('downloadBtn');
+            btn.textContent = 'Generating HD Image...';
+            const prevTransform = post.style.transform;
+            post.style.transform = 'none';
+
+            // scale: 3 gives HD quality (e.g. 1080x1080 -> 3240x3240 resolution)
+            html2canvas(post, { scale: 3, useCORS: true, backgroundColor: null }).then(canvas => {
+                post.style.transform = prevTransform;
+                const link = document.createElement('a');
+                link.download = 'hindi-quote-post-hd.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                btn.textContent = 'HD Download PNG';
+            }).catch(() => {
+                post.style.transform = prevTransform;
+                alert('Image download me error aaya. Agar aapne external URL use ki hai to woh CORS block ho sakta hai — behtar hoga upload wala option use karein.');
+                btn.textContent = 'HD Download PNG';
+            });
+        });
+    </script>
+</body>
+
+</html>
